@@ -1,0 +1,12 @@
+
+gradio
+torch
+open_clip_torch
+chromadb
+numpy
+pandas
+matplotlib
+scikit-learn
+Pillow
+flask
+gunicorn

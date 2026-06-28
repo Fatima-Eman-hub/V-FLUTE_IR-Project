@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>V-FLUTE | Multimodal Figurative Language Retrieval</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">V-FLUTE</div>
+        <a href="#demo" class="nav-link">Try the demo</a>
+      </nav>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Multimodal figurative language understanding</p>
+          <h1>Search and reason over memes, metaphors, sarcasm, and visual language.</h1>
+          <p class="lead">
+            V-FLUTE combines vision-language retrieval with a polished web experience so
+            researchers and product teams can explore figurative claims in a more intuitive way.
+          </p>
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary">Open live demo</a>
+            <a href="https://github.com/Fatima-Eman-hub/V-FLUTE_IR-Project" class="btn btn-secondary">View repository</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <h3>What this system does</h3>
+          <ul>
+            <li>Processes figurative language claims from multimodal datasets</li>
+            <li>Retrieves similar examples by semantic similarity</li>
+            <li>Supports fast inspection of labels, phenomena, and explanations</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats">
+        <article>
+          <strong>Cleaned corpus</strong>
+          <span>Training samples ready for search</span>
+        </article>
+        <article>
+          <strong>Semantic retrieval</strong>
+          <span>Fast similarity-based matching</span>
+        </article>
+        <article>
+          <strong>Deployment ready</strong>
+          <span>Flask + HTML/CSS + GitHub friendly</span>
+        </article>
+      </section>
+
+      <section id="demo" class="demo-card">
+        <div class="demo-header">
+          <div>
+            <p class="eyebrow">Interactive demo</p>
+            <h2>Search the V-FLUTE corpus</h2>
+          </div>
+          <p class="demo-caption">Enter a claim or idea to view the closest matched examples.</p>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <input
+            id="query"
+            type="text"
+            placeholder="Try: a night owl, sarcasm about internet speed, or a ray of sunshine"
+            autocomplete="off"
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

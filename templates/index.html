@@ -1,90 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>V-FLUTE | Multimodal Figurative Language Retrieval</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>V-FLUTE — Multimodal Figurative Language</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   </head>
   <body>
-    <div class="bg-orb orb-one"></div>
-    <div class="bg-orb orb-two"></div>
+    <div class="container">
+      <header class="hero">
+        <div class="hero-inner">
+          <h1>🌸 V-FLUTE</h1>
+          <p class="subtitle">Multimodal Figurative Language Retrieval &amp; Reasoning</p>
+          <div class="pills">
+            <span class="pill">CLIP ViT-B/32</span>
+            <span class="pill">ChromaDB</span>
+            <span class="pill">Hybrid Retrieval</span>
+            <span class="pill">CrossModal MLP</span>
+            <span class="pill">Sarcasm Detection</span>
+            <span class="pill">ColumbiaNLP/V-FLUTE</span>
+          </div>
+        </div>
+      </header>
 
-    <header class="hero">
-      <nav class="nav">
-        <div class="brand">V-FLUTE</div>
-        <a href="#demo" class="nav-link">Try the demo</a>
+      <nav class="tabs">
+        <div class="tab-nav">
+          <button class="tab-btn selected" data-tab="home">🏠 Overview</button>
+          <button class="tab-btn" data-tab="query">🔎 Query Analysis</button>
+          <button class="tab-btn" data-tab="gallery">🖼️ Retrieval Gallery</button>
+          <button class="tab-btn" data-tab="architecture">⚙️ Architecture</button>
+          <button class="tab-btn" data-tab="metrics">📊 Metrics</button>
+          <button class="tab-btn" data-tab="history">🕘 History</button>
+        </div>
       </nav>
 
-      <div class="hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow">Multimodal figurative language understanding</p>
-          <h1>Search and reason over memes, metaphors, sarcasm, and visual language.</h1>
-          <p class="lead">
-            V-FLUTE combines vision-language retrieval with a polished web experience so
-            researchers and product teams can explore figurative claims in a more intuitive way.
-          </p>
-          <div class="hero-actions">
-            <a href="#demo" class="btn btn-primary">Open live demo</a>
-            <a href="https://github.com/Fatima-Eman-hub/V-FLUTE_IR-Project" class="btn btn-secondary">View repository</a>
+      <main class="content">
+        <!-- HOME -->
+        <section class="tab-panel" id="home">
+          <div class="home-html">
+            <h2>What is V-FLUTE?</h2>
+            <p>V-FLUTE is a Multimodal Figurative Language Understanding system. Given a natural-language query it retrieves the most semantically matching image + claim pairs and predicts entailment vs contradiction.</p>
+            <div class="stat-row">
+              <div class="stat-box"><div class="stat-val">3</div><div class="stat-lbl">Improvements</div></div>
+              <div class="stat-box"><div class="stat-val">0.90</div><div class="stat-lbl">Avg Cosine Sim</div></div>
+              <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">Top-K Results</div></div>
+            </div>
+            <h3>Try these example queries:</h3>
+            <div class="examples">
+              <button class="example">a funny and scary cat</button>
+              <button class="example">I just love being stuck in traffic</button>
+              <button class="example">dog playing in the park</button>
+              <button class="example">Oh great, another Monday morning</button>
+              <button class="example">children at the beach</button>
+              <button class="example">I absolutely love exams</button>
+            </div>
           </div>
-        </div>
+        </section>
 
-        <div class="hero-panel">
-          <h3>What this system does</h3>
-          <ul>
-            <li>Processes figurative language claims from multimodal datasets</li>
-            <li>Retrieves similar examples by semantic similarity</li>
-            <li>Supports fast inspection of labels, phenomena, and explanations</li>
-          </ul>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="stats">
-        <article>
-          <strong>Cleaned corpus</strong>
-          <span>Training samples ready for search</span>
-        </article>
-        <article>
-          <strong>Semantic retrieval</strong>
-          <span>Fast similarity-based matching</span>
-        </article>
-        <article>
-          <strong>Deployment ready</strong>
-          <span>Flask + HTML/CSS + GitHub friendly</span>
-        </article>
-      </section>
-
-      <section id="demo" class="demo-card">
-        <div class="demo-header">
-          <div>
-            <p class="eyebrow">Interactive demo</p>
-            <h2>Search the V-FLUTE corpus</h2>
+        <!-- QUERY -->
+        <section class="tab-panel" id="query" style="display:none">
+          <div class="grid-2">
+            <div>
+              <label for="query-input" class="lbl">Enter your query</label>
+              <textarea id="query-input" placeholder="e.g. a funny and scary cat" rows="2"></textarea>
+              <label class="lbl">Image weight</label>
+              <input id="img-weight" type="range" min="0.3" max="1.0" step="0.05" value="0.75">
+              <div class="controls">
+                <button id="analyze-btn" class="primary">🚀 Analyze</button>
+                <button id="clear-btn" class="secondary">✕ Clear</button>
+              </div>
+            </div>
+            <div>
+              <div class="output-row">
+                <div>
+                  <div class="out-label">Predicted Label</div>
+                  <div id="label-out" class="out-html">—</div>
+                </div>
+                <div>
+                  <div class="out-label">Sarcasm Check</div>
+                  <div id="sarcasm-out" class="out-html">—</div>
+                </div>
+              </div>
+              <div>
+                <img id="best-img" src="" alt="Best match" style="width:100%;height:300px;object-fit:cover;border-radius:12px;border:1px solid var(--border);background:#f8f9fa">
+              </div>
+            </div>
           </div>
-          <p class="demo-caption">Enter a claim or idea to view the closest matched examples.</p>
-        </div>
 
-        <form id="search-form" class="search-form">
-          <input
-            id="query"
-            type="text"
-            placeholder="Try: a night owl, sarcasm about internet speed, or a ray of sunshine"
-            autocomplete="off"
-          />
-          <button type="submit">Search</button>
-        </form>
+          <div style="margin-top:18px">
+            <label class="lbl">Reasoning & Retrieved Explanation</label>
+            <textarea id="reasoning-out" rows="8" readonly></textarea>
+          </div>
 
-        <div id="results" class="results"></div>
-      </section>
-    </main>
+          <div style="margin-top:12px">
+            <label class="lbl">Top-5 Ranking</label>
+            <div id="ranking-table" class="table-box">No results</div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="tab-panel" id="gallery" style="display:none">
+          <h3>Ranks 2–5 from last query</h3>
+          <p>Run a query in the Query Analysis tab first.</p>
+          <button id="load-gallery" class="secondary">Load Gallery</button>
+          <div id="gallery-out" class="gallery-grid"></div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section class="tab-panel" id="architecture" style="display:none">
+          <div class="arch-html">
+            <!-- condensed architecture content -->
+            <h2>Pipeline Architecture</h2>
+            <div class="arch-step"><div class="arch-num">1</div><div class="arch-body"><div class="arch-title">Text Pre-processing</div><div class="arch-desc">clean_text()</div></div></div>
+            <div class="arch-step"><div class="arch-num">2</div><div class="arch-body"><div class="arch-title">Sarcasm Detection</div><div class="arch-desc">Rule-based pre-pass</div></div></div>
+            <div class="arch-step"><div class="arch-num">3</div><div class="arch-body"><div class="arch-title">CLIP Encoding</div><div class="arch-desc">Query → 512-d L2-normalised text embedding</div></div></div>
+            <div class="arch-step"><div class="arch-num">4</div><div class="arch-body"><div class="arch-title">Fixed: Clean Claim Embeddings</div><div class="arch-desc">Use claim_clean only</div></div></div>
+            <div class="arch-step"><div class="arch-num">5</div><div class="arch-body"><div class="arch-title">Hybrid Retrieval</div><div class="arch-desc">0.75 × image + 0.25 × claim text</div></div></div>
+          </div>
+        </section>
+
+        <!-- METRICS -->
+        <section class="tab-panel" id="metrics" style="display:none">
+          <h3>Model Comparison & Ablation</h3>
+          <div id="metrics-plot" class="plot-box">(plot placeholder)</div>
+          <div style="margin-top:12px">
+            <button id="refresh-perf" class="secondary">Refresh</button>
+            <div id="perf-table" class="table-box">Run a query first</div>
+          </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section class="tab-panel" id="history" style="display:none">
+          <h3>Recent Queries (last 10)</h3>
+          <button id="refresh-history" class="secondary">Refresh History</button>
+          <div id="history-table" class="table-box">No history</div>
+        </section>
+
+      </main>
+    </div>
 
     <script src="{{ url_for('static', filename='app.js') }}"></script>
   </body>

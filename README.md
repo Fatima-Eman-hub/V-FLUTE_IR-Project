@@ -1,7 +1,13 @@
 
 # V-FLUTE
 
-V-FLUTE is a multimodal figurative language retrieval project designed to explore how models can understand memes, sarcasm, similes, metaphors, and other figurative forms across image and text. The project combines a cleaned dataset, semantic retrieval logic, and a modern web interface so that users can interact with the system without needing to open a notebook.
+V-FLUTE is a multimodal figurative language retrieval system focused on memes, sarcasm, metaphors, and other figurative forms. This repository includes:
+
+- A cleaned dataset and precomputed embeddings
+- A Flask backend that exposes a simple search API
+- A polished HTML/CSS frontend that reproduces the Gradio dashboard style (tabs, colors, fonts, and content) so you can run a web demo without Gradio
+
+The frontend intentionally mirrors the look-and-feel of the project's Gradio prototype while remaining a static HTML/CSS/JS implementation so you can deploy it easily.
 
 ## What this project does
 
@@ -37,6 +43,13 @@ V-FLUTE is a multimodal figurative language retrieval project designed to explor
    ```
 4. Open your browser at http://localhost:5000
 
+Frontend pages
+- Overview — project summary and example queries
+- Query Analysis — enter queries, adjust image/text fusion weight, view top-5 results, predicted label, and reasoning
+- Retrieval Gallery — show ranked images (ranks 2–5)
+- Architecture — pipeline diagram and notes
+- Metrics & History — model comparison and recent search history
+
 ## Demo workflow
 
 1. Open the homepage.
@@ -63,6 +76,9 @@ This repository is prepared for deployment with Flask and Gunicorn. A Render con
 - NumPy
 - HTML/CSS/JavaScript
 
+Styling and assets
+- The frontend uses the `DM Sans` + `Space Mono` fonts and a light, Gradio-like color scheme. Replace placeholder images in the demo by adding image files and wiring them into the dataset assets; README image slots can be updated later.
+
 ## GitHub and collaboration
 
 The project is structured for straightforward GitHub publishing. After creating your repository, you can add it with:
@@ -75,6 +91,9 @@ git commit -m "Initial web deployment setup"
 git branch -M main
 git remote add origin https://github.com/<your-username>/<your-repo>.git
 git push -u origin main
+
+Updated UI and README
+-- The repository's `templates/index.html`, `static/styles.css`, and `static/app.js` have been updated to reproduce the Gradio UI style, navigation and content. If you'd like I can now commit and push these changes to your remote repository (requires that your local Git remote `origin` is set and you have push access).
 ```
 
 ## Notes
